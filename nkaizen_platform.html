@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NKAIZEN — Unified IT + Non-IT CRM & Payroll Platform</title>
+<style>
+:root {
+  --brand-primary: #2D2580;
+  --brand-mid: #534AB7;
+  --brand-accent: #0F6E56;
+  --brand-gradient: linear-gradient(135deg,#2D2580 0%,#534AB7 55%,#0F6E56 100%);
+  --it-color: #1E5FA8;
+  --it-bg: #E6F1FB;
+  --it-border: #85B7EB;
+  --nonit-color: #085041;
+  --nonit-bg: #E1F5EE;
+  --nonit-border: #5DCAA5;
+  --sec-color: #712B13;
+  --sec-bg: #FAECE7;
+  --sec-border: #F0997B;
+  --fac-color: #085041;
+  --fac-bg: #E1F5EE;
+  --fac-border: #5DCAA5;
+  --warn-color: #7A4500;
+  --warn-bg: #FFF4E0;
+  --warn-border: #F5A623;
+  --danger-color: #8B1A1A;
+  --danger-bg: #FFF0F0;
+  --danger-border: #E05252;
+  --success-color: #1A5C35;
+  --success-bg: #F0FBF5;
+  --success-border: #4CAF50;
+  --bg: #F7F8FC;
+  --surface: #FFFFFF;
+  --surface2: #F0F2F8;
+  --border: #E2E6F0;
+  --border2: #C8CEDF;
+  --text: #1A1D2E;
+  --text2: #4A4F6A;
+  --text3: #8A90A8;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 12px rgba(45,37,128,0.08);
+  --shadow-lg: 0 8px 32px rgba(45,37,128,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
+a{color:var(--brand-mid);text-decoration:none;}
+
+/* Layout */
+.shell{display:flex;min-height:100vh;}
+.sidebar{width:240px;background:var(--surface);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column;}
+.main{margin-left:240px;flex:1;}
+
+/* Sidebar */
+.sb-brand{padding:16px;background:var(--brand-gradient);display:flex;align-items:center;gap:10px;}
+.sb-logo{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;border:1px solid rgba(255,255,255,0.3);}
+.sb-brand-text{color:#fff;}
+.sb-brand-text .name{font-size:14px;font-weight:700;}
+.sb-brand-text .sub{font-size:10px;opacity:.75;margin-top:1px;}
+.sb-nav{flex:1;padding:8px 0;}
+.sb-section{padding:8px 14px 4px;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 14px;font-size:13px;color:var(--text2);cursor:pointer;border-radius:0;transition:all .15s;border-left:3px solid transparent;}
+.sb-item:hover,.sb-item.active{background:var(--it-bg);color:var(--brand-primary);border-left-color:var(--brand-mid);}
+.sb-item .icon{width:20px;text-align:center;font-size:14px;flex-shrink:0;}
+.sb-badge{margin-left:auto;background:var(--danger-bg);color:var(--danger-color);border:1px solid var(--danger-border);font-size:10px;padding:1px 6px;border-radius:10px;font-weight:600;}
+.sb-divider{height:1px;background:var(--border);margin:6px 14px;}
+
+/* Topbar */
+.topbar{height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;position:sticky;top:0;z-index:50;}
+.topbar-title{font-size:16px;font-weight:600;color:var(--text);}
+.topbar-sub{font-size:12px;color:var(--text3);margin-left:4px;}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.alert-pill{display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;}
+.alert-pill.warn{background:var(--warn-bg);color:var(--warn-color);border:1px solid var(--warn-border);}
+.alert-pill.danger{background:var(--danger-bg);color:var(--danger-color);border:1px solid var(--danger-border);}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--brand-gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;}
+.ai-pill{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;background:linear-gradient(135deg,#6B48FF,#0F6E56);color:#fff;font-size:12px;font-weight:500;cursor:pointer;border:none;}
+
+/* Page content */
+.page{padding:24px;display:none;}
+.page.active{display:block;}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);}
+.card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:7px;}
+.card-sub{font-size:11px;color:var(--text3);margin-bottom:12px;}
+
+/* Grid helpers */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.g-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;}
+
+/* KPI cards */
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;position:relative;overflow:hidden;}
+.kpi-label{font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;}
+.kpi-val{font-size:28px;font-weight:700;color:var(--text);margin:4px 0 2px;line-height:1;}
+.kpi-delta{font-size:12px;font-weight:500;}
+.kpi-delta.up{color:#1A7A45;}
+.kpi-delta.down{color:#C0392B;}
+.kpi-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:32px;opacity:.12;}
+.kpi-bar{height:3px;border-radius:2px;margin-top:10px;background:var(--border);}
+.kpi-bar-fill{height:100%;border-radius:2px;background:var(--brand-gradient);}
+
+/* Section title */
+.sec-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.sec-sub{font-size:13px;color:var(--text2);margin-bottom:20px;}
+
+/* Tabs */
+.tabs{display:flex;gap:2px;background:var(--surface2);padding:3px;border-radius:var(--radius-sm);width:fit-content;margin-bottom:20px;}
+.tab{padding:7px 16px;font-size:13px;font-weight:500;color:var(--text2);border-radius:6px;cursor:pointer;border:none;background:transparent;transition:all .15s;}
+.tab.active{background:var(--surface);color:var(--brand-primary);box-shadow:0 1px 4px rgba(0,0,0,.1);font-weight:600;}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl th{background:var(--surface2);padding:8px 12px;text-align:left;font-weight:600;color:var(--text2);font-size:11px;border-bottom:1px solid var(--border);}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--surface2);}
+
+/* Chips */
+.chip{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;border:1px solid;}
+.chip-it{background:var(--it-bg);color:var(--it-color);border-color:var(--it-border);}
+.chip-nonit{background:var(--nonit-bg);color:var(--nonit-color);border-color:var(--nonit-border);}
+.chip-sec{background:var(--sec-bg);color:var(--sec-color);border-color:var(--sec-border);}
+.chip-warn{background:var(--warn-bg);color:var(--warn-color);border-color:var(--warn-border);}
+.chip-danger{background:var(--danger-bg);color:var(--danger-color);border-color:var(--danger-border);}
+.chip-success{background:var(--success-bg);color:var(--success-color);border-color:var(--success-border);}
+.chip-purple{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC;}
+
+/* Status dot */
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.dot-green{background:#22C55E;}
+.dot-orange{background:#F59E0B;}
+.dot-red{background:#EF4444;}
+.dot-blue{background:#3B82F6;}
+
+/* Pipeline */
+.pipeline{display:flex;gap:0;overflow-x:auto;padding-bottom:4px;}
+.pipe-stage{flex:1;min-width:140px;background:var(--surface2);border:1px solid var(--border);padding:10px;text-align:center;position:relative;}
+.pipe-stage:not(:last-child)::after{content:'▶';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--text3);z-index:1;background:var(--surface2);padding:0 2px;}
+.pipe-stage:first-child{border-radius:8px 0 0 8px;}
+.pipe-stage:last-child{border-radius:0 8px 8px 0;}
+.pipe-label{font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;}
+.pipe-count{font-size:22px;font-weight:700;color:var(--brand-primary);margin:4px 0 2px;}
+.pipe-val{font-size:11px;color:var(--text3);}
+.pipe-stage.active-stage{background:linear-gradient(135deg,rgba(83,74,183,.08),rgba(15,110,86,.08));border-color:var(--brand-mid);}
+
+/* Progress */
+.progress{height:6px;background:var(--border);border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:4px;transition:width .4s;}
+
+/* Alert items */
+.alert-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:6px;border:1px solid;}
+.alert-item.warn{background:var(--warn-bg);border-color:var(--warn-border);}
+.alert-item.danger{background:var(--danger-bg);border-color:var(--danger-border);}
+.alert-item.info{background:var(--it-bg);border-color:var(--it-border);}
+.alert-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.alert-text{font-size:12px;color:var(--text2);}
+.alert-text strong{color:var(--text);display:block;margin-bottom:1px;}
+
+/* AI Chat */
+.ai-chat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.ai-chat-header{padding:12px 16px;background:var(--brand-gradient);color:#fff;display:flex;align-items:center;gap:8px;}
+.ai-chat-header .title{font-size:14px;font-weight:600;}
+.ai-chat-header .sub{font-size:11px;opacity:.8;}
+.ai-chat-body{padding:16px;min-height:260px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:12px;line-height:1.5;}
+.msg.ai{background:var(--surface2);color:var(--text);border-radius:12px 12px 12px 3px;align-self:flex-start;border:1px solid var(--border);}
+.msg.user{background:var(--brand-gradient);color:#fff;border-radius:12px 12px 3px 12px;align-self:flex-end;}
+.msg table{width:100%;border-collapse:collapse;margin-top:6px;}
+.msg table td,.msg table th{padding:4px 8px;border:1px solid rgba(0,0,0,.1);font-size:11px;}
+.msg table th{background:rgba(0,0,0,.05);font-weight:600;}
+.ai-chat-input{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--border);}
+.ai-input{flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;outline:none;background:var(--surface2);}
+.ai-input:focus{border-color:var(--brand-mid);background:var(--surface);}
+.ai-send{padding:8px 16px;background:var(--brand-gradient);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;}
+
+/* Payroll engine */
+.payroll-flow{display:flex;flex-direction:column;gap:6px;}
+.pf-step{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);}
+.pf-num{width:28px;height:28px;border-radius:50%;background:var(--brand-gradient);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.pf-label{font-size:13px;font-weight:500;color:var(--text);}
+.pf-sub{font-size:11px;color:var(--text3);}
+.pf-status{margin-left:auto;font-size:11px;font-weight:500;}
+.pf-connector{height:12px;width:2px;background:var(--border);margin-left:13px;}
+
+/* Compare table */
+.compare-tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.compare-tbl th{padding:10px 14px;background:var(--surface2);font-weight:600;color:var(--text2);border-bottom:2px solid var(--border);text-align:center;}
+.compare-tbl th:first-child{text-align:left;}
+.compare-tbl td{padding:9px 14px;border-bottom:1px solid var(--border);text-align:center;vertical-align:top;}
+.compare-tbl td:first-child{text-align:left;font-weight:500;color:var(--text);background:var(--surface2);}
+.compare-tbl tr:last-child td{border-bottom:none;}
+.compare-tbl .win{color:#1A7A45;font-weight:600;}
+.compare-tbl .mid{color:#7A4500;}
+.compare-tbl .low{color:#8A90A8;}
+.compare-tbl th.nk{background:linear-gradient(135deg,rgba(83,74,183,.12),rgba(15,110,86,.08));color:var(--brand-primary);}
+.compare-tbl td.nk{background:linear-gradient(135deg,rgba(83,74,183,.04),rgba(15,110,86,.03));}
+
+/* Module map */
+.module-map{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.engine-box{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);}
+.engine-header{padding:12px 16px;font-size:13px;font-weight:700;color:#fff;}
+.engine-it{background:linear-gradient(135deg,#1E5FA8,#2D2580);}
+.engine-nonit{background:linear-gradient(135deg,#085041,#0F6E56);}
+.engine-body{padding:12px;}
+.mod-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);}
+.mod-item:last-child{border-bottom:none;}
+.mod-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.mod-icon-it{background:var(--it-bg);}
+.mod-icon-nonit{background:var(--nonit-bg);}
+.mod-label{font-size:12px;font-weight:500;color:var(--text);}
+.mod-chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;}
+
+/* Funnel bars */
+.funnel-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.funnel-label{width:130px;font-size:12px;color:var(--text2);flex-shrink:0;}
+.funnel-bar-wrap{flex:1;background:var(--border);border-radius:4px;height:22px;overflow:hidden;}
+.funnel-bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:11px;font-weight:600;transition:width .5s;}
+.funnel-count{width:40px;text-align:right;font-size:12px;font-weight:600;color:var(--text);flex-shrink:0;}
+
+/* Payslip preview */
+.payslip{background:var(--surface);border:2px solid var(--border);border-radius:8px;padding:16px;font-size:12px;}
+.payslip-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.payslip-org{font-size:16px;font-weight:700;color:var(--brand-primary);}
+.payslip-title{font-size:11px;color:var(--text3);}
+.payslip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.ps-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;}
+.ps-val{font-size:13px;font-weight:500;color:var(--text);}
+.ps-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);}
+.ps-row:last-child{border-bottom:none;}
+.ps-net{display:flex;justify-content:space-between;padding:8px;background:var(--brand-primary);color:#fff;border-radius:6px;margin-top:8px;font-weight:700;}
+
+/* Responsive */
+@media(max-width:900px){
+  .sidebar{width:200px;}
+  .main{margin-left:200px;}
+  .g4{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<nav class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">NK</div>
+    <div class="sb-brand-text">
+      <div class="name">NKAIZEN</div>
+      <div class="sub">v2.0 · IT + Non-IT</div>
+    </div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-section">Overview</div>
+    <div class="sb-item active" onclick="nav('dashboard')"><span class="icon">🏠</span> Dashboard</div>
+    <div class="sb-item" onclick="nav('ai')"><span class="icon">🤖</span> AI Assistant <span class="sb-badge">Live</span></div>
+
+    <div class="sb-section">CRM</div>
+    <div class="sb-item" onclick="nav('crm-pipeline')"><span class="icon">🔁</span> Sales Pipeline</div>
+    <div class="sb-item" onclick="nav('crm-accounts')"><span class="icon">🏢</span> Accounts & Contacts</div>
+    <div class="sb-item" onclick="nav('crm-contracts')"><span class="icon">📄</span> Contracts</div>
+    <div class="sb-item" onclick="nav('crm-compare')"><span class="icon">⚖️</span> Odoo vs ADP vs NK</div>
+
+    <div class="sb-section">Operations</div>
+    <div class="sb-item" onclick="nav('ops-it')"><span class="icon">💻</span> IT Division</div>
+    <div class="sb-item" onclick="nav('ops-nonit')"><span class="icon">🛡️</span> Non-IT Division</div>
+    <div class="sb-item" onclick="nav('ops-sites')"><span class="icon">📍</span> Sites & Deployment</div>
+
+    <div class="sb-section">HR & Payroll</div>
+    <div class="sb-item" onclick="nav('hr-employees')"><span class="icon">👥</span> Employee Master</div>
+    <div class="sb-item" onclick="nav('payroll-engine')"><span class="icon">⚙️</span> Payroll Engine <span class="sb-badge">AI</span></div>
+    <div class="sb-item" onclick="nav('payroll-run')"><span class="icon">💰</span> Payroll Run</div>
+    <div class="sb-item" onclick="nav('compliance')"><span class="icon">🔒</span> Compliance <span class="sb-badge">3</span></div>
+
+    <div class="sb-section">Finance</div>
+    <div class="sb-item" onclick="nav('finance')"><span class="icon">📊</span> Finance & Billing</div>
+
+    <div class="sb-section">Architecture</div>
+    <div class="sb-item" onclick="nav('architecture')"><span class="icon">🗺️</span> System Architecture</div>
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="main">
+
+<!-- ══ PAGE: DASHBOARD ══ -->
+<div id="page-dashboard" class="page active">
+  <div class="topbar">
+    <div>
+      <span class="topbar-title">Executive Dashboard</span>
+      <span class="topbar-sub">· May 1, 2026</span>
+    </div>
+    <div class="topbar-right">
+      <div class="alert-pill danger">⚠️ 3 Alerts</div>
+      <div class="alert-pill warn">📅 PF Due: 7 days</div>
+      <button class="ai-pill" onclick="nav('ai')">✨ Ask AI</button>
+      <div class="avatar">AD</div>
+    </div>
+  </div>
+  <div style="padding:24px;">
+    <div class="sec-title">Good morning, Admin 👋</div>
+    <div class="sec-sub">Here's your unified IT + Non-IT operations snapshot.</div>
+
+    <!-- Active Alerts -->
+    <div class="alert-item danger" style="margin-bottom:6px;"><span class="alert-icon">🚨</span><div class="alert-text"><strong>SLA Breach — TCS Campus Pune</strong>1 relief guard unassigned. Billed strength falling below contract.</div></div>
+    <div class="alert-item warn" style="margin-bottom:6px;"><span class="alert-icon">⚠️</span><div class="alert-text"><strong>PF/ESI Filing — 7 days remaining</strong>May ECR challan due. ₹4.2L total statutory liability pending.</div></div>
+    <div class="alert-item warn" style="margin-bottom:20px;"><span class="alert-icon">📄</span><div class="alert-text"><strong>3 Contracts expiring in 45 days</strong>HDFC Bank (Security), Wipro FM, Infosys IT Managed Services — combined ₹78L.</div></div>
+
+    <!-- KPI Row 1 -->
+    <div class="g4" style="margin-bottom:16px;">
+      <div class="kpi"><div class="kpi-label">Total Employees</div><div class="kpi-val">1,842</div><div class="kpi-delta up">↑ 34 this month</div><div class="kpi-icon">👥</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:78%"></div></div></div>
+      <div class="kpi"><div class="kpi-label">MTD Revenue</div><div class="kpi-val">₹2.14Cr</div><div class="kpi-delta up">↑ 6.8% vs LM</div><div class="kpi-icon">💰</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:65%"></div></div></div>
+      <div class="kpi"><div class="kpi-label">Outstanding</div><div class="kpi-val">₹68L</div><div class="kpi-delta down">↑ 18L overdue 60d</div><div class="kpi-icon">⏳</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:32%;background:linear-gradient(90deg,#EF4444,#F59E0B)"></div></div></div>
+      <div class="kpi"><div class="kpi-label">Active Sites</div><div class="kpi-val">48</div><div class="kpi-delta up">↑ 3 new onboarded</div><div class="kpi-icon">📍</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:88%"></div></div></div>
+    </div>
+
+    <!-- KPI Row 2 -->
+    <div class="g4" style="margin-bottom:24px;">
+      <div class="kpi"><div class="kpi-label">IT Projects</div><div class="kpi-val">12</div><div class="kpi-delta down">3 at risk</div><div class="kpi-icon">💻</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:75%"></div></div></div>
+      <div class="kpi"><div class="kpi-label">Open Tickets</div><div class="kpi-val">67</div><div class="kpi-delta down">4 P1 unresolved</div><div class="kpi-icon">🎫</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:42%;background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div></div>
+      <div class="kpi"><div class="kpi-label">CRM Pipeline</div><div class="kpi-val">₹1.8Cr</div><div class="kpi-delta up">↑ 12 new leads</div><div class="kpi-icon">🔁</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:58%"></div></div></div>
+      <div class="kpi"><div class="kpi-label">Attendance Today</div><div class="kpi-val">94.2%</div><div class="kpi-delta down">107 absent</div><div class="kpi-icon">✅</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:94%"></div></div></div>
+    </div>
+
+    <div class="g2">
+      <!-- Division Split -->
+      <div class="card">
+        <div class="card-title">📊 Workforce by Division</div>
+        <div class="card-sub">Total 1,842 employees · Multi-sector deployment</div>
+        <table class="tbl">
+          <tr><th>Division</th><th>Employees</th><th>Sites</th><th>MTD Revenue</th><th>Status</th></tr>
+          <tr><td><span class="chip chip-it">IT & Tech</span></td><td>360</td><td>8</td><td>₹68L</td><td><span class="dot dot-green"></span> Healthy</td></tr>
+          <tr><td><span class="chip chip-sec">Security</span></td><td>920</td><td>24</td><td>₹98L</td><td><span class="dot dot-orange"></span> 1 SLA issue</td></tr>
+          <tr><td><span class="chip chip-nonit">Facility</span></td><td>410</td><td>12</td><td>₹32L</td><td><span class="dot dot-green"></span> Healthy</td></tr>
+          <tr><td><span class="chip chip-warn">Transport</span></td><td>152</td><td>4</td><td>₹16L</td><td><span class="dot dot-green"></span> Healthy</td></tr>
+        </table>
+      </div>
+
+      <!-- CRM Pipeline Summary -->
+      <div class="card">
+        <div class="card-title">🔁 CRM Pipeline (Combined)</div>
+        <div class="card-sub">IT + Non-IT active deals · Weighted ₹1.8Cr</div>
+        <div class="pipeline">
+          <div class="pipe-stage"><div class="pipe-label">Prospect</div><div class="pipe-count">18</div><div class="pipe-val">₹24L</div></div>
+          <div class="pipe-stage active-stage"><div class="pipe-label">Proposal</div><div class="pipe-count">9</div><div class="pipe-val">₹52L</div></div>
+          <div class="pipe-stage"><div class="pipe-label">Negotiate</div><div class="pipe-count">5</div><div class="pipe-val">₹38L</div></div>
+          <div class="pipe-stage active-stage"><div class="pipe-label">Contract</div><div class="pipe-count">3</div><div class="pipe-val">₹44L</div></div>
+          <div class="pipe-stage"><div class="pipe-label">Won MTD</div><div class="pipe-count">7</div><div class="pipe-val">₹42L</div></div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="funnel-row"><div class="funnel-label">IT Services</div><div class="funnel-bar-wrap"><div class="funnel-bar-fill" style="width:60%;background:linear-gradient(90deg,#1E5FA8,#534AB7);">₹1.04Cr</div></div><div class="funnel-count">12</div></div>
+          <div class="funnel-row"><div class="funnel-label">Security</div><div class="funnel-bar-wrap"><div class="funnel-bar-fill" style="width:32%;background:linear-gradient(90deg,#712B13,#E05252);">₹52L</div></div><div class="funnel-count">8</div></div>
+          <div class="funnel-row"><div class="funnel-label">Facility Mgmt</div><div class="funnel-bar-wrap"><div class="funnel-bar-fill" style="width:18%;background:linear-gradient(90deg,#085041,#0F6E56);">₹24L</div></div><div class="funnel-count">5</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: AI ASSISTANT ══ -->
+<div id="page-ai" class="page">
+  <div class="topbar">
+    <div><span class="topbar-title">🤖 NKAIZEN AI Assistant</span><span class="topbar-sub">· Powered by Claude · Cross-module intelligence</span></div>
+    <div class="topbar-right"><button class="ai-pill">✨ AI Active</button></div>
+  </div>
+  <div style="padding:24px;">
+    <div class="sec-title">AI-Powered Operations Intelligence</div>
+    <div class="sec-sub">Ask anything about payroll, CRM, compliance, deployment, or analytics across IT and Non-IT.</div>
+
+    <div class="g2">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <!-- Chat -->
+        <div class="ai-chat">
+          <div class="ai-chat-header">
+            <span style="font-size:20px;">🤖</span>
+            <div><div class="title">NKAIZEN AI</div><div class="sub">Cross-sector · Role-aware · Compliance-proactive</div></div>
+            <div style="margin-left:auto;font-size:11px;opacity:.8;background:rgba(255,255,255,.15);padding:3px 10px;border-radius:20px;">● Live</div>
+          </div>
+          <div class="ai-chat-body" id="chatBody">
+            <div class="msg ai">Good morning, Admin 👋<br><br>
+              <strong>Active alerts before we begin:</strong><br>
+              🚨 TCS Campus — 1 relief guard unassigned (SLA breach risk)<br>
+              📅 PF ECR due in 7 days — ₹4.2L liability<br>
+              📄 3 contracts expiring within 45 days — ₹78L combined<br><br>
+              How can I help you today? Ask about payroll, deployment, CRM pipeline, or compliance.
+            </div>
+          </div>
+          <div class="ai-chat-input">
+            <input class="ai-input" id="chatInput" type="text" placeholder="Ask about payroll, pipeline, compliance, deployment…" onkeydown="if(event.key==='Enter')sendMsg()">
+            <button class="ai-send" onclick="sendMsg()">Send</button>
+          </div>
+        </div>
+
+        <!-- Quick prompts -->
+        <div class="card">
+          <div class="card-title">⚡ Quick AI Actions</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+            <button onclick="quickAsk('Run payroll for May — Security division')" style="padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);font-size:12px;cursor:pointer;">💰 Run May Payroll</button>
+            <button onclick="quickAsk('Which IT projects are at risk this month?')" style="padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);font-size:12px;cursor:pointer;">💻 IT Project Risk</button>
+            <button onclick="quickAsk('Show me contracts expiring in 60 days')" style="padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);font-size:12px;cursor:pointer;">📄 Expiring Contracts</button>
+            <button onclick="quickAsk('Generate the PF ECR filing summary for April')" style="padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);font-size:12px;cursor:pointer;">🔒 PF Filing</button>
+            <button onclick="quickAsk('Give me today deployment status for all security sites')" style="padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);font-size:12px;cursor:pointer;">🛡️ Deployment Status</button>
+            <button onclick="quickAsk('Which clients have invoices overdue beyond 45 days?')" style="padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);font-size:12px;cursor:pointer;">⏳ Overdue Invoices</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Capabilities -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card">
+          <div class="card-title">🧠 AI Engine Capabilities</div>
+          <div class="card-sub">Integrated across all 13 platform modules</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="alert-item info"><span class="alert-icon">🔍</span><div class="alert-text"><strong>Anomaly Detection</strong>Auto-flags payroll outliers, unusual attendance patterns, SLA drift before breach.</div></div>
+            <div class="alert-item info"><span class="alert-icon">📅</span><div class="alert-text"><strong>Compliance Prediction</strong>Surfaces PF/ESI/PT deadlines, minimum wage alerts, contract renewals — proactively.</div></div>
+            <div class="alert-item info"><span class="alert-icon">💡</span><div class="alert-text"><strong>Revenue Forecasting</strong>Weighted pipeline × win probability = monthly revenue forecast per sector.</div></div>
+            <div class="alert-item info"><span class="alert-icon">🤝</span><div class="alert-text"><strong>Cross-Module Triggers</strong>Deal won → auto-raise workforce req. Invoice overdue → auto WhatsApp reminder.</div></div>
+            <div class="alert-item info"><span class="alert-icon">🌐</span><div class="alert-text"><strong>Multi-Language</strong>Hindi, Tamil, Telugu, Kannada for field staff. English for managers. Auto-detect.</div></div>
+            <div class="alert-item info"><span class="alert-icon">⚙️</span><div class="alert-text"><strong>Payroll AI</strong>Auto-calculate PF/ESI/TDS, detect minimum wage violations, generate bank file.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: CRM PIPELINE ══ -->
+<div id="page-crm-pipeline" class="page">
+  <div class="topbar"><span class="topbar-title">🔁 Sales Pipeline</span><span class="topbar-sub">· IT + Non-IT Combined</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Unified Sales Pipeline</div>
+    <div class="sec-sub">Track leads, proposals, negotiations and won deals across IT and Non-IT sectors.</div>
+
+    <div class="tabs">
+      <div class="tab active">All Sectors</div>
+      <div class="tab">IT Services</div>
+      <div class="tab">Security</div>
+      <div class="tab">Facility</div>
+      <div class="tab">Transport</div>
+    </div>
+
+    <!-- Pipeline visual -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="pipeline">
+        <div class="pipe-stage"><div class="pipe-label">Prospect</div><div class="pipe-count">18</div><div class="pipe-val">₹24L</div></div>
+        <div class="pipe-stage"><div class="pipe-label">Initial Contact</div><div class="pipe-count">14</div><div class="pipe-val">₹38L</div></div>
+        <div class="pipe-stage active-stage"><div class="pipe-label">Req. Study</div><div class="pipe-count">9</div><div class="pipe-val">₹52L</div></div>
+        <div class="pipe-stage"><div class="pipe-label">Proposal Sent</div><div class="pipe-count">7</div><div class="pipe-val">₹66L</div></div>
+        <div class="pipe-stage active-stage"><div class="pipe-label">Negotiation</div><div class="pipe-count">5</div><div class="pipe-val">₹38L</div></div>
+        <div class="pipe-stage"><div class="pipe-label">Contract</div><div class="pipe-count">3</div><div class="pipe-val">₹44L</div></div>
+        <div class="pipe-stage"><div class="pipe-label">Won</div><div class="pipe-count">7</div><div class="pipe-val">₹42L</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Active Deals</div>
+      <table class="tbl">
+        <tr><th>Account</th><th>Service</th><th>Stage</th><th>Value</th><th>Owner</th><th>Close Date</th><th>Probability</th></tr>
+        <tr>
+          <td><strong>HDFC Bank</strong></td>
+          <td><span class="chip chip-it">Managed IT Services</span></td>
+          <td><span class="chip chip-warn">Negotiation</span></td>
+          <td>₹28L/yr</td><td>Rahul S.</td><td>May 15</td>
+          <td><div class="progress"><div class="progress-fill" style="width:70%;background:#F59E0B"></div></div><small>70%</small></td>
+        </tr>
+        <tr>
+          <td><strong>Reliance Infra</strong></td>
+          <td><span class="chip chip-sec">Security Services</span></td>
+          <td><span class="chip chip-success">Contract Signing</span></td>
+          <td>₹18L/yr</td><td>Priya M.</td><td>May 8</td>
+          <td><div class="progress"><div class="progress-fill" style="width:90%;background:#22C55E"></div></div><small>90%</small></td>
+        </tr>
+        <tr>
+          <td><strong>TCS Campus</strong></td>
+          <td><span class="chip chip-nonit">Facility Management</span></td>
+          <td><span class="chip chip-it">Proposal Sent</span></td>
+          <td>₹12L/yr</td><td>Anita R.</td><td>Jun 1</td>
+          <td><div class="progress"><div class="progress-fill" style="width:50%;background:#3B82F6"></div></div><small>50%</small></td>
+        </tr>
+        <tr>
+          <td><strong>Infosys ERP</strong></td>
+          <td><span class="chip chip-it">IT Project Services</span></td>
+          <td><span class="chip chip-purple">Active Project</span></td>
+          <td>₹45L TCV</td><td>Vikram P.</td><td>Dec 31</td>
+          <td><div class="progress"><div class="progress-fill" style="width:40%;background:#534AB7"></div></div><small>Phase 2</small></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: COMPARE ══ -->
+<div id="page-crm-compare" class="page">
+  <div class="topbar"><span class="topbar-title">⚖️ Platform Comparison</span><span class="topbar-sub">· Odoo vs ADP vs NKAIZEN</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">CRM + Payroll Engine Comparison</div>
+    <div class="sec-sub">How NKAIZEN is designed relative to Odoo (ERP-led) and ADP (payroll-led) — and where it outperforms both for Indian IT + Non-IT service companies.</div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <table class="compare-tbl">
+        <thead>
+          <tr>
+            <th style="width:220px;">Capability</th>
+            <th>Odoo 17</th>
+            <th>ADP Workforce Now</th>
+            <th class="nk">✨ NKAIZEN v2.0</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" style="background:var(--surface2);font-weight:700;color:var(--text2);font-size:11px;padding:6px 14px;letter-spacing:.05em;text-transform:uppercase;">CRM</td></tr>
+          <tr><td>Lead Management</td><td class="mid">Basic (manual)</td><td class="low">Not included</td><td class="nk win">AI-scored, auto-assigned, sector-aware</td></tr>
+          <tr><td>Deal Pipeline</td><td class="mid">Generic Kanban</td><td class="low">Not included</td><td class="nk win">IT + Non-IT sector-specific stages</td></tr>
+          <tr><td>Contract Lifecycle</td><td class="mid">Module-based</td><td class="low">Not included</td><td class="nk win">Proposal → contract → renewal → amendment</td></tr>
+          <tr><td>360° Client View</td><td class="mid">CRM + Invoicing</td><td class="low">Not included</td><td class="nk win">CRM + Ops + Finance + Compliance linked</td></tr>
+          <tr><td>WhatsApp CRM</td><td class="low">3rd-party add-on</td><td class="low">Not available</td><td class="nk win">Native WhatsApp Business API integration</td></tr>
+          <tr><td>Client Health Score</td><td class="low">Not included</td><td class="low">Not included</td><td class="nk win">Auto-calculated from payment + SLA data</td></tr>
+          <tr><td>Renewal Alerts</td><td class="mid">Manual reminders</td><td class="low">Not included</td><td class="nk win">90/60/30 day auto-alerts + auto-task</td></tr>
+
+          <tr><td colspan="4" style="background:var(--surface2);font-weight:700;color:var(--text2);font-size:11px;padding:6px 14px;letter-spacing:.05em;text-transform:uppercase;">Payroll Engine</td></tr>
+          <tr><td>Indian Statutory (PF/ESI/PT/TDS)</td><td class="mid">Partial (community)</td><td class="win">Full — US-centric, India via add-on</td><td class="nk win">Native PF/ESI/PT/TDS/LWF — all states</td></tr>
+          <tr><td>Contract Labour (CLRA)</td><td class="low">Not included</td><td class="low">Not included</td><td class="nk win">Form IV, Form V, wage register, muster roll</td></tr>
+          <tr><td>Billed vs Paid Reconciliation</td><td class="low">Not included</td><td class="low">Not included</td><td class="nk win">Billed man-days vs paid man-days + margin</td></tr>
+          <tr><td>Salary Structure Configurability</td><td class="mid">Good (code-based)</td><td class="mid">Limited UI config</td><td class="nk win">UI-based grade/category/state rules</td></tr>
+          <tr><td>Variable Pay & Bonus</td><td class="mid">Manual</td><td class="mid">Supported</td><td class="nk win">AI-assisted: performance-linked auto-calc</td></tr>
+          <tr><td>Multi-site Payroll</td><td class="mid">Requires config</td><td class="mid">Supported</td><td class="nk win">Site + cost-center auto-segregated</td></tr>
+          <tr><td>Bank Transfer File (NEFT/RTGS)</td><td class="mid">Available</td><td class="win">Full ACH support</td><td class="nk win">NEFT/RTGS/NACH — bank-format ready</td></tr>
+          <tr><td>Minimum Wage Alerts</td><td class="low">Not included</td><td class="low">US minimum wage only</td><td class="nk win">State-wise auto-alert + AI flag</td></tr>
+          <tr><td>Payroll AI / Anomaly Detection</td><td class="low">Not included</td><td class="mid">Basic analytics</td><td class="nk win">AI flags outliers, suggests corrections</td></tr>
+
+          <tr><td colspan="4" style="background:var(--surface2);font-weight:700;color:var(--text2);font-size:11px;padding:6px 14px;letter-spacing:.05em;text-transform:uppercase;">Operations</td></tr>
+          <tr><td>Security Guard Management</td><td class="low">Not included</td><td class="low">Not included</td><td class="nk win">Post-wise deployment, duty chart, relief pool</td></tr>
+          <tr><td>Facility / PPM / AMC</td><td class="mid">Maintenance module</td><td class="low">Not included</td><td class="nk win">PPM scheduler + AMC tracker + work orders</td></tr>
+          <tr><td>Fleet Management</td><td class="mid">Fleet module</td><td class="low">Not included</td><td class="nk win">Driver, vehicle, fuel, PUC, fitness tracking</td></tr>
+          <tr><td>SLA Management</td><td class="mid">Helpdesk SLA</td><td class="low">Not included</td><td class="nk win">Cross-module SLA — IT + Non-IT + escalation</td></tr>
+          <tr><td>IT Project / Sprint Tracking</td><td class="mid">Project module</td><td class="low">Not included</td><td class="nk win">Sprint, milestone, T&M billing, bench mgmt</td></tr>
+          <tr><td>Incident Management</td><td class="mid">Basic</td><td class="low">Not included</td><td class="nk win">Log → investigate → notify client → close</td></tr>
+
+          <tr><td colspan="4" style="background:var(--surface2);font-weight:700;color:var(--text2);font-size:11px;padding:6px 14px;letter-spacing:.05em;text-transform:uppercase;">Platform</td></tr>
+          <tr><td>Multi-sector in one platform</td><td class="mid">Modules only</td><td class="low">HR/Payroll only</td><td class="nk win">IT + Security + Facility + Transport + Healthcare</td></tr>
+          <tr><td>AI Assistant (natural language)</td><td class="low">None</td><td class="low">Chatbot only</td><td class="nk win">Cross-module, role-aware, compliance-proactive</td></tr>
+          <tr><td>India GST Invoicing</td><td class="win">Full GST support</td><td class="low">Not included</td><td class="nk win">Auto CGST/SGST/IGST per client location</td></tr>
+          <tr><td>Hindi / Regional Language</td><td class="mid">Community packs</td><td class="low">Not included</td><td class="nk win">Hindi + 5 regional languages built-in</td></tr>
+          <tr><td>Pricing Model</td><td class="mid">Open-source + cloud</td><td class="warn">Per employee, $$$</td><td class="nk win">Enterprise SaaS — sector-configurable</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g3">
+      <div class="card">
+        <div class="card-title" style="color:#7A4500">🟠 Odoo 17 — What it does well</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.8;">✅ Open-source flexibility<br>✅ GST invoicing (Indian community)<br>✅ Full accounting + manufacturing<br>✅ Good HR & leave management<br>⚠️ Needs heavy customization for service industry<br>❌ No security/guard management<br>❌ No billed vs paid reconciliation<br>❌ No AI assistant</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:#1E5FA8">🔵 ADP Workforce Now — What it does well</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.8;">✅ World-class US payroll<br>✅ Strong compliance (US/global)<br>✅ Good HR self-service<br>✅ Benefits administration<br>⚠️ India statutory requires add-ons<br>❌ No CRM functionality<br>❌ No field operations module<br>❌ Expensive per-employee model</div>
+      </div>
+      <div class="card" style="border-color:var(--brand-mid);">
+        <div class="card-title" style="color:var(--brand-primary)">✨ NKAIZEN — Unique advantages</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.8;">✅ Only platform bridging CRM + Ops + Payroll<br>✅ Native Indian statutory (PF/ESI/PT/CLRA)<br>✅ Security + Facility + IT in one system<br>✅ Billed man-days vs paid man-days margin<br>✅ AI assistant across all modules<br>✅ WhatsApp-native for field staff<br>✅ Contract → Workforce → Payroll → Billing flow<br>✅ Multi-language for ground-level staff</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: PAYROLL ENGINE ══ -->
+<div id="page-payroll-engine" class="page">
+  <div class="topbar"><span class="topbar-title">⚙️ Payroll Engine</span><span class="topbar-sub">· AI-Powered · Indian Statutory Compliant</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Auto Payroll Engine — Architecture</div>
+    <div class="sec-sub">7-step automated payroll pipeline with AI anomaly detection, Indian statutory compliance, and cross-module billing reconciliation.</div>
+
+    <div class="g2" style="margin-bottom:20px;">
+      <!-- Payroll flow -->
+      <div>
+        <div class="card-title" style="margin-bottom:12px;">⚙️ Payroll Processing Pipeline</div>
+        <div class="payroll-flow">
+          <div class="pf-step"><div class="pf-num">1</div><div><div class="pf-label">Attendance Lock</div><div class="pf-sub">Freeze biometric + manual data; OT flagged; WFH reconciled</div></div><div class="pf-status chip chip-success">Auto</div></div>
+          <div class="pf-connector"></div>
+          <div class="pf-step"><div class="pf-num">2</div><div><div class="pf-label">Leaves, OT & Advances</div><div class="pf-sub">Fetch approved leaves, overtime hours, salary advances</div></div><div class="pf-status chip chip-success">Auto</div></div>
+          <div class="pf-connector"></div>
+          <div class="pf-step"><div class="pf-num">3</div><div><div class="pf-label">Salary Structure Apply</div><div class="pf-sub">Grade/category-wise structure; Basic, HRA, DA, Allowances</div></div><div class="pf-status chip chip-success">Auto</div></div>
+          <div class="pf-connector"></div>
+          <div class="pf-step"><div class="pf-num">4</div><div><div class="pf-label">🤖 AI Anomaly Check</div><div class="pf-sub">Flag salary outliers, duplicate entries, minimum wage violations</div></div><div class="pf-status chip chip-purple">AI Step</div></div>
+          <div class="pf-connector"></div>
+          <div class="pf-step"><div class="pf-num">5</div><div><div class="pf-label">Statutory Deductions</div><div class="pf-sub">PF 12+12%, ESI 0.75+3.25%, PT state-wise, TDS 24Q, LWF</div></div><div class="pf-status chip chip-success">Auto</div></div>
+          <div class="pf-connector"></div>
+          <div class="pf-step"><div class="pf-num">6</div><div><div class="pf-label">Payslip Generation</div><div class="pf-sub">PDF payslips; salary register; cost-center breakdown</div></div><div class="pf-status chip chip-success">Auto</div></div>
+          <div class="pf-connector"></div>
+          <div class="pf-step"><div class="pf-num">7</div><div><div class="pf-label">Bank File + Filings</div><div class="pf-sub">NEFT/RTGS bank file; PF ECR; ESI challan; Form 16</div></div><div class="pf-status chip chip-it">1-click</div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <!-- Statutory components -->
+        <div class="card">
+          <div class="card-title">🔒 Indian Statutory — Built-in</div>
+          <table class="tbl">
+            <tr><th>Statutory</th><th>Employee</th><th>Employer</th><th>Filing</th></tr>
+            <tr><td>PF (EPF)</td><td>12%</td><td>12% (3.67%+8.33%)</td><td>Monthly ECR</td></tr>
+            <tr><td>ESI</td><td>0.75%</td><td>3.25%</td><td>Monthly challan</td></tr>
+            <tr><td>Professional Tax</td><td>State slab</td><td>—</td><td>Monthly/quarterly</td></tr>
+            <tr><td>TDS (Income Tax)</td><td>Per Form 16</td><td>—</td><td>Quarterly 24Q</td></tr>
+            <tr><td>LWF</td><td>State-wise</td><td>State-wise</td><td>Annual</td></tr>
+            <tr><td>Bonus Act</td><td>8.33%–20%</td><td>—</td><td>Annual</td></tr>
+          </table>
+        </div>
+
+        <!-- IT vs Non-IT payroll diff -->
+        <div class="card">
+          <div class="card-title">IT vs Non-IT Payroll Differences</div>
+          <table class="tbl">
+            <tr><th>Feature</th><th><span class="chip chip-it">IT</span></th><th><span class="chip chip-sec">Non-IT</span></th></tr>
+            <tr><td>Variable Pay</td><td>✅ Performance %</td><td>⚠️ OT only</td></tr>
+            <tr><td>Billed vs Paid</td><td>Project T&M</td><td>Man-day reconciliation</td></tr>
+            <tr><td>ESOP Tracking</td><td>✅ Included</td><td>—</td></tr>
+            <tr><td>CLRA Compliance</td><td>—</td><td>✅ Form IV, V</td></tr>
+            <tr><td>Shift Allowance</td><td>WFH deductions</td><td>Night/shift allowance</td></tr>
+            <tr><td>Piece-rate Pay</td><td>—</td><td>✅ Contractual</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Salary component builder -->
+    <div class="card">
+      <div class="card-title">💰 Salary Structure Builder (Sample — Security Grade B)</div>
+      <div class="g2" style="margin-top:8px;">
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Earnings</div>
+          <table class="tbl">
+            <tr><th>Component</th><th>Basis</th><th>Amount</th></tr>
+            <tr><td>Basic Salary</td><td>40% of CTC</td><td>₹8,400</td></tr>
+            <tr><td>HRA</td><td>40% of Basic</td><td>₹3,360</td></tr>
+            <tr><td>DA</td><td>State minimum wage</td><td>₹2,100</td></tr>
+            <tr><td>Night Allowance</td><td>Per night shift</td><td>₹1,200</td></tr>
+            <tr><td>Special Allowance</td><td>Balance</td><td>₹5,940</td></tr>
+            <tr style="font-weight:700;background:var(--it-bg);"><td>Gross Earnings</td><td></td><td>₹21,000</td></tr>
+          </table>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Deductions</div>
+          <table class="tbl">
+            <tr><th>Component</th><th>Rate</th><th>Amount</th></tr>
+            <tr><td>PF (Employee)</td><td>12% of Basic</td><td>₹1,008</td></tr>
+            <tr><td>ESI (Employee)</td><td>0.75% of Gross</td><td>₹158</td></tr>
+            <tr><td>Professional Tax</td><td>Slab</td><td>₹200</td></tr>
+            <tr><td>Advance Recovery</td><td>Fixed</td><td>₹500</td></tr>
+            <tr style="font-weight:700;background:var(--danger-bg);"><td>Total Deductions</td><td></td><td>₹1,866</td></tr>
+            <tr style="font-weight:700;background:var(--success-bg);"><td>Net Pay</td><td></td><td>₹19,134</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: PAYROLL RUN ══ -->
+<div id="page-payroll-run" class="page">
+  <div class="topbar"><span class="topbar-title">💰 Payroll Run — April 2026</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Monthly Payroll Run</div>
+    <div class="sec-sub">April 2026 · All Divisions · 1,842 employees</div>
+
+    <div class="g4" style="margin-bottom:20px;">
+      <div class="kpi"><div class="kpi-label">Total Gross</div><div class="kpi-val">₹2.84Cr</div><div class="kpi-icon">💰</div></div>
+      <div class="kpi"><div class="kpi-label">PF Liability</div><div class="kpi-val">₹28.4L</div><div class="kpi-icon">🏦</div></div>
+      <div class="kpi"><div class="kpi-label">ESI Liability</div><div class="kpi-val">₹11.4L</div><div class="kpi-icon">🏥</div></div>
+      <div class="kpi"><div class="kpi-label">Net Payable</div><div class="kpi-val">₹2.31Cr</div><div class="kpi-icon">✅</div></div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">📊 Division-wise Payroll Summary</div>
+        <table class="tbl">
+          <tr><th>Division</th><th>Employees</th><th>Gross (₹)</th><th>PF</th><th>ESI</th><th>Net</th></tr>
+          <tr><td><span class="chip chip-it">IT</span></td><td>360</td><td>₹82L</td><td>₹7.2L</td><td>₹2.1L</td><td>₹68.2L</td></tr>
+          <tr><td><span class="chip chip-sec">Security</span></td><td>920</td><td>₹1.12Cr</td><td>₹11.4L</td><td>₹5.2L</td><td>₹92.4L</td></tr>
+          <tr><td><span class="chip chip-nonit">Facility</span></td><td>410</td><td>₹54L</td><td>₹6.2L</td><td>₹2.8L</td><td>₹42.6L</td></tr>
+          <tr><td><span class="chip chip-warn">Transport</span></td><td>152</td><td>₹36L</td><td>₹3.6L</td><td>₹1.3L</td><td>₹28.4L</td></tr>
+          <tr style="font-weight:700;background:var(--it-bg);"><td>TOTAL</td><td>1,842</td><td>₹2.84Cr</td><td>₹28.4L</td><td>₹11.4L</td><td>₹2.31Cr</td></tr>
+        </table>
+      </div>
+
+      <!-- AI flags -->
+      <div class="card">
+        <div class="card-title">🤖 AI Payroll Flags (April 2026)</div>
+        <div class="card-sub">Auto-detected anomalies before processing</div>
+        <div class="alert-item danger"><span class="alert-icon">🚨</span><div class="alert-text"><strong>3 employees below minimum wage — Maharashtra</strong>EMP-0421, EMP-0617, EMP-0889. Auto-correction applied. Review before bank transfer.</div></div>
+        <div class="alert-item warn"><span class="alert-icon">⚠️</span><div class="alert-text"><strong>OT for 12 security guards unusually high (&gt;100 hrs)</strong>Site: TCS Pune. Likely data entry error. Supervisor confirmation required.</div></div>
+        <div class="alert-item warn"><span class="alert-icon">⚠️</span><div class="alert-text"><strong>2 duplicate PAN numbers detected</strong>EMP-0312 and EMP-0788 share PAN. TDS allocation conflict. HR action needed.</div></div>
+        <div class="alert-item info"><span class="alert-icon">✅</span><div class="alert-text"><strong>PF ECR file ready</strong>1,842 employees · ₹28.4L · ECR format validated. Upload to EPFO portal.</div></div>
+
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button style="flex:1;padding:9px;background:var(--brand-gradient);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;">✅ Approve & Process</button>
+          <button style="flex:1;padding:9px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;font-size:13px;cursor:pointer;">📥 Download Bank File</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: COMPLIANCE ══ -->
+<div id="page-compliance" class="page">
+  <div class="topbar"><span class="topbar-title">🔒 Compliance Dashboard</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Statutory & Compliance Calendar</div>
+    <div class="sec-sub">May 2026 · Auto-tracked deadlines across all statutory obligations</div>
+
+    <div class="g4" style="margin-bottom:20px;">
+      <div class="kpi" style="border-color:var(--danger-border);"><div class="kpi-label">Overdue</div><div class="kpi-val" style="color:var(--danger-color);">2</div><div class="kpi-delta down">Needs immediate action</div></div>
+      <div class="kpi" style="border-color:var(--warn-border);"><div class="kpi-label">Due in 7 days</div><div class="kpi-val" style="color:var(--warn-color);">3</div><div class="kpi-delta">PF, ESI, PT</div></div>
+      <div class="kpi"><div class="kpi-label">Due in 30 days</div><div class="kpi-val">8</div><div class="kpi-delta up">On track</div></div>
+      <div class="kpi" style="border-color:var(--success-border);"><div class="kpi-label">Filed This Month</div><div class="kpi-val" style="color:var(--success-color);">6</div><div class="kpi-delta up">✓ Completed</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Compliance Calendar — May 2026</div>
+      <table class="tbl">
+        <tr><th>Statutory</th><th>Due Date</th><th>Liability</th><th>Status</th><th>Responsible</th><th>Action</th></tr>
+        <tr><td>PF ECR Challan — April</td><td><strong style="color:var(--danger-color);">May 15, 2026</strong></td><td>₹28.4L</td><td><span class="chip chip-warn">Due in 7 days</span></td><td>HR + Finance</td><td><button style="padding:4px 10px;border-radius:6px;border:1px solid var(--it-border);background:var(--it-bg);font-size:11px;cursor:pointer;">Upload ECR</button></td></tr>
+        <tr><td>ESI Challan — April</td><td><strong style="color:var(--danger-color);">May 15, 2026</strong></td><td>₹11.4L</td><td><span class="chip chip-warn">Due in 7 days</span></td><td>HR + Finance</td><td><button style="padding:4px 10px;border-radius:6px;border:1px solid var(--it-border);background:var(--it-bg);font-size:11px;cursor:pointer;">File Challan</button></td></tr>
+        <tr><td>Professional Tax — MH</td><td>May 31, 2026</td><td>₹92,000</td><td><span class="chip chip-it">Upcoming</span></td><td>Finance</td><td><button style="padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);font-size:11px;cursor:pointer;">Prepare</button></td></tr>
+        <tr><td>TDS Form 24Q (Q4)</td><td>May 31, 2026</td><td>₹18.2L</td><td><span class="chip chip-it">Upcoming</span></td><td>Finance</td><td><button style="padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);font-size:11px;cursor:pointer;">Prepare</button></td></tr>
+        <tr><td>CLRA Return — Q1</td><td><strong style="color:var(--danger-color);">Overdue (Apr 30)</strong></td><td>—</td><td><span class="chip chip-danger">Overdue</span></td><td>Compliance</td><td><button style="padding:4px 10px;border-radius:6px;border:1px solid var(--danger-border);background:var(--danger-bg);color:var(--danger-color);font-size:11px;cursor:pointer;">File Now</button></td></tr>
+        <tr><td>Labour License Renewal</td><td>Jun 15, 2026</td><td>₹12,000</td><td><span class="chip chip-success">In Progress</span></td><td>Legal</td><td><button style="padding:4px 10px;border-radius:6px;border:1px solid var(--success-border);background:var(--success-bg);font-size:11px;cursor:pointer;">Track</button></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: IT OPS ══ -->
+<div id="page-ops-it" class="page">
+  <div class="topbar"><span class="topbar-title">💻 IT Division</span><span class="topbar-sub">· Projects · Helpdesk · Resources</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">IT Division Operations</div>
+    <div class="sec-sub">360 employees · 12 active projects · 8 client sites</div>
+
+    <div class="g4" style="margin-bottom:20px;">
+      <div class="kpi"><div class="kpi-label">Active Projects</div><div class="kpi-val">12</div><div class="kpi-delta down">3 at risk</div></div>
+      <div class="kpi"><div class="kpi-label">Open Tickets</div><div class="kpi-val">67</div><div class="kpi-delta down">4 P1 unresolved</div></div>
+      <div class="kpi"><div class="kpi-label">Billable Resources</div><div class="kpi-val">312</div><div class="kpi-delta up">86.7% utilization</div></div>
+      <div class="kpi"><div class="kpi-label">MTD Revenue</div><div class="kpi-val">₹68L</div><div class="kpi-delta up">↑ 8.2%</div></div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">🚀 Active Projects</div>
+        <table class="tbl">
+          <tr><th>Project</th><th>Client</th><th>Phase</th><th>Progress</th><th>Team</th></tr>
+          <tr><td><strong>ERP Implementation</strong></td><td>Infosys</td><td><span class="chip chip-it">Phase 2</span></td><td><div class="progress"><div class="progress-fill" style="width:60%;background:#3B82F6"></div></div></td><td>8</td></tr>
+          <tr><td><strong>Cloud Migration</strong></td><td>Wipro</td><td><span class="chip chip-success">Go-Live</span></td><td><div class="progress"><div class="progress-fill" style="width:90%;background:#22C55E"></div></div></td><td>5</td></tr>
+          <tr><td><strong>Cybersecurity Audit</strong></td><td>HDFC Bank</td><td><span class="chip chip-danger">At Risk</span></td><td><div class="progress"><div class="progress-fill" style="width:35%;background:#EF4444"></div></div></td><td>3</td></tr>
+          <tr><td><strong>Mobile App Dev</strong></td><td>Reliance</td><td><span class="chip chip-it">Sprint 4</span></td><td><div class="progress"><div class="progress-fill" style="width:48%;background:#534AB7"></div></div></td><td>6</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">🎫 Helpdesk — SLA Status</div>
+        <table class="tbl">
+          <tr><th>Priority</th><th>Open</th><th>Within SLA</th><th>Breached</th></tr>
+          <tr><td><span class="chip chip-danger">P1 — Critical</span></td><td>4</td><td>0</td><td><strong style="color:var(--danger-color);">4</strong></td></tr>
+          <tr><td><span class="chip chip-warn">P2 — High</span></td><td>12</td><td>10</td><td>2</td></tr>
+          <tr><td><span class="chip chip-it">P3 — Medium</span></td><td>28</td><td>26</td><td>2</td></tr>
+          <tr><td><span class="chip chip-success">P4 — Low</span></td><td>23</td><td>23</td><td>0</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: NON-IT OPS ══ -->
+<div id="page-ops-nonit" class="page">
+  <div class="topbar"><span class="topbar-title">🛡️ Non-IT Division</span><span class="topbar-sub">· Security · Facility · Transport</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Non-IT Division — Security, Facility & Transport</div>
+    <div class="sec-sub">1,482 field employees · 40 sites · Daily deployment tracking</div>
+
+    <div class="g4" style="margin-bottom:20px;">
+      <div class="kpi"><div class="kpi-label">Total Deployed</div><div class="kpi-val">1,396</div><div class="kpi-delta down">86 absent today</div></div>
+      <div class="kpi"><div class="kpi-label">Relief Arranged</div><div class="kpi-val">79</div><div class="kpi-delta down">7 pending</div></div>
+      <div class="kpi"><div class="kpi-label">Work Orders</div><div class="kpi-val">22</div><div class="kpi-delta down">3 SLA breached</div></div>
+      <div class="kpi"><div class="kpi-label">Incidents Today</div><div class="kpi-val">2</div><div class="kpi-delta">Under investigation</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🛡️ Security Site Deployment — Today</div>
+      <table class="tbl">
+        <tr><th>Site</th><th>Client</th><th>Sanctioned</th><th>Deployed</th><th>Absent</th><th>Relief</th><th>Status</th></tr>
+        <tr><td>Nariman Point</td><td>HDFC Bank</td><td>14</td><td>12</td><td>2</td><td>Yes</td><td><span class="dot dot-orange"></span> Partial</td></tr>
+        <tr><td>BKC Office</td><td>Reliance HQ</td><td>22</td><td>22</td><td>0</td><td>—</td><td><span class="dot dot-green"></span> Full</td></tr>
+        <tr><td>Pune Campus</td><td>TCS</td><td>18</td><td>16</td><td>2</td><td>⚠️ Pending</td><td><span class="dot dot-red"></span> SLA Risk</td></tr>
+        <tr><td>Whitefield</td><td>Wipro</td><td>10</td><td>10</td><td>0</td><td>—</td><td><span class="dot dot-green"></span> Full</td></tr>
+        <tr><td>Electronic City</td><td>Infosys</td><td>16</td><td>15</td><td>1</td><td>Yes</td><td><span class="dot dot-green"></span> Covered</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: FINANCE ══ -->
+<div id="page-finance" class="page">
+  <div class="topbar"><span class="topbar-title">📊 Finance & Billing</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Finance Dashboard</div>
+    <div class="sec-sub">GST-compliant invoicing · Collections · Margin analysis</div>
+
+    <div class="g4" style="margin-bottom:20px;">
+      <div class="kpi"><div class="kpi-label">MTD Invoiced</div><div class="kpi-val">₹2.14Cr</div><div class="kpi-delta up">↑ 6.8%</div></div>
+      <div class="kpi"><div class="kpi-label">Collected</div><div class="kpi-val">₹1.46Cr</div><div class="kpi-delta up">68% collection rate</div></div>
+      <div class="kpi"><div class="kpi-label">Outstanding</div><div class="kpi-val">₹68L</div><div class="kpi-delta down">18L overdue 60d+</div></div>
+      <div class="kpi"><div class="kpi-label">Gross Margin</div><div class="kpi-val">22.4%</div><div class="kpi-delta up">↑ 1.2% vs LM</div></div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">⏳ Outstanding Aging</div>
+        <table class="tbl">
+          <tr><th>Client</th><th>0–30d</th><th>30–60d</th><th>60–90d</th><th>90d+</th><th>Total</th></tr>
+          <tr><td>HDFC Bank</td><td>₹8L</td><td>₹4L</td><td>—</td><td>—</td><td>₹12L</td></tr>
+          <tr><td>TCS</td><td>₹6L</td><td>—</td><td>₹8L</td><td>—</td><td>₹14L</td></tr>
+          <tr><td>Wipro</td><td>₹12L</td><td>₹6L</td><td>—</td><td>—</td><td>₹18L</td></tr>
+          <tr><td>Others</td><td>₹14L</td><td>₹6L</td><td>₹2L</td><td>₹2L</td><td>₹24L</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">📈 Margin Analysis by Division</div>
+        <table class="tbl">
+          <tr><th>Division</th><th>Revenue</th><th>Cost</th><th>Margin</th></tr>
+          <tr><td><span class="chip chip-it">IT</span></td><td>₹68L</td><td>₹50L</td><td><strong style="color:var(--success-color);">26.5%</strong></td></tr>
+          <tr><td><span class="chip chip-sec">Security</span></td><td>₹98L</td><td>₹78L</td><td><strong style="color:var(--success-color);">20.4%</strong></td></tr>
+          <tr><td><span class="chip chip-nonit">Facility</span></td><td>₹32L</td><td>₹26L</td><td><strong style="color:var(--warn-color);">18.8%</strong></td></tr>
+          <tr><td><span class="chip chip-warn">Transport</span></td><td>₹16L</td><td>₹12.8L</td><td><strong style="color:var(--success-color);">20.0%</strong></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: ARCHITECTURE ══ -->
+<div id="page-architecture" class="page">
+  <div class="topbar"><span class="topbar-title">🗺️ System Architecture</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">NKAIZEN Platform Architecture</div>
+    <div class="sec-sub">Two integrated engines · 13 modules · AI layer · Multi-tenant · REST API</div>
+
+    <div class="module-map" style="margin-bottom:20px;">
+      <div class="engine-box">
+        <div class="engine-header engine-it">⚙️ Engine 1 — Operations Core (FaMS)</div>
+        <div class="engine-body">
+          <div class="mod-item"><div class="mod-icon mod-icon-it">👥</div><div><div class="mod-label">1.1 HR & People</div><div class="mod-chips"><span class="chip chip-it">Employee Master</span><span class="chip chip-it">Onboarding</span><span class="chip chip-it">Exit & FnF</span><span class="chip chip-it">Bench Mgmt</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-it">⏰</div><div><div class="mod-label">1.2 Attendance & Leave</div><div class="mod-chips"><span class="chip chip-it">Biometric</span><span class="chip chip-it">GPS Check-in</span><span class="chip chip-it">OT Tracking</span><span class="chip chip-it">WFH</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-it">💰</div><div><div class="mod-label">1.3 Payroll Engine</div><div class="mod-chips"><span class="chip chip-it">PF/ESI/PT</span><span class="chip chip-it">TDS</span><span class="chip chip-it">Variable Pay</span><span class="chip chip-it">Bank File</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-it">🔒</div><div><div class="mod-label">1.4 Compliance</div><div class="mod-chips"><span class="chip chip-it">CLRA</span><span class="chip chip-it">Factories Act</span><span class="chip chip-it">DPDP Act</span><span class="chip chip-it">Audit Trail</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-it">🏭</div><div><div class="mod-label">1.5 Site & Operations</div><div class="mod-chips"><span class="chip chip-it">Site Master</span><span class="chip chip-it">Work Orders</span><span class="chip chip-it">PPM</span><span class="chip chip-it">Incidents</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-it">📦</div><div><div class="mod-label">1.6 Assets & Inventory</div><div class="mod-chips"><span class="chip chip-it">IT Assets</span><span class="chip chip-it">Fleet</span><span class="chip chip-it">Consumables</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-it">📊</div><div><div class="mod-label">1.7 Finance & Billing</div><div class="mod-chips"><span class="chip chip-it">GST Invoice</span><span class="chip chip-it">Collections</span><span class="chip chip-it">P&L</span><span class="chip chip-it">Margin</span></div></div></div>
+        </div>
+      </div>
+      <div class="engine-box">
+        <div class="engine-header engine-nonit">🤝 Engine 2 — Relationship Core (Krayin CRM)</div>
+        <div class="engine-body">
+          <div class="mod-item"><div class="mod-icon mod-icon-nonit">🎯</div><div><div class="mod-label">2.1 Leads & Deals</div><div class="mod-chips"><span class="chip chip-nonit">AI Lead Scoring</span><span class="chip chip-nonit">Pipeline</span><span class="chip chip-nonit">Deal Tracking</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-nonit">📄</div><div><div class="mod-label">2.2 Proposals & Contracts</div><div class="mod-chips"><span class="chip chip-nonit">Proposal Builder</span><span class="chip chip-nonit">Contract Mgmt</span><span class="chip chip-nonit">Renewals</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-nonit">🏢</div><div><div class="mod-label">2.3 Accounts & Contacts</div><div class="mod-chips"><span class="chip chip-nonit">360° View</span><span class="chip chip-nonit">Health Score</span><span class="chip chip-nonit">Contact Master</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-nonit">💬</div><div><div class="mod-label">2.4 Communication</div><div class="mod-chips"><span class="chip chip-nonit">WhatsApp CRM</span><span class="chip chip-nonit">VoIP</span><span class="chip chip-nonit">Email Campaigns</span><span class="chip chip-nonit">Client Portal</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-nonit">🔧</div><div><div class="mod-label">2.5 Vendor CRM</div><div class="mod-chips"><span class="chip chip-nonit">Vendor Master</span><span class="chip chip-nonit">RFQ & PO</span><span class="chip chip-nonit">Performance</span></div></div></div>
+          <div class="mod-item"><div class="mod-icon mod-icon-nonit">📈</div><div><div class="mod-label">2.6 Analytics & BI</div><div class="mod-chips"><span class="chip chip-nonit">Sales Forecast</span><span class="chip chip-nonit">Win/Loss</span><span class="chip chip-nonit">Ops Analytics</span><span class="chip chip-nonit">BI Dashboards</span></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cross-module triggers -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title">⚡ Cross-Module Intelligence Triggers (15 live automations)</div>
+      <table class="tbl">
+        <tr><th>Direction</th><th>Trigger Event</th><th>Auto Action</th></tr>
+        <tr><td><span class="chip chip-it">Ops → CRM</span></td><td>SLA breach in work order</td><td>Escalation activity created in client CRM; account manager notified</td></tr>
+        <tr><td><span class="chip chip-it">Ops → CRM</span></td><td>Attrition at site &gt; threshold</td><td>Account manager flagged: service quality risk; suggest proactive call</td></tr>
+        <tr><td><span class="chip chip-nonit">CRM → Ops</span></td><td>New deal won</td><td>Auto-raise workforce requisition (type, qty, site, start date)</td></tr>
+        <tr><td><span class="chip chip-nonit">CRM → Ops</span></td><td>Contract terms finalized</td><td>Site created; cost center set; SLA parameters loaded</td></tr>
+        <tr><td><span class="chip chip-nonit">CRM → Ops</span></td><td>Contract lost / not renewed</td><td>Workforce redeployment triggered; HR notified of affected employees</td></tr>
+        <tr><td><span class="chip chip-warn">Finance → CRM</span></td><td>Invoice overdue 30+ days</td><td>WhatsApp payment reminder sent to client contact</td></tr>
+        <tr><td><span class="chip chip-warn">Finance → CRM</span></td><td>Invoice overdue 60+ days</td><td>Escalated to senior account manager; flagged in collections dashboard</td></tr>
+        <tr><td><span class="chip chip-warn">Finance → HR</span></td><td>PF/ESI deadline in 7 days</td><td>Alert to HR Manager + Finance Manager on dashboard + email</td></tr>
+        <tr><td><span class="chip chip-danger">AI → All</span></td><td>Payroll anomaly detected</td><td>Flag to HR; pause processing; request review before bank transfer</td></tr>
+      </table>
+    </div>
+
+    <!-- Tech stack -->
+    <div class="card">
+      <div class="card-title">🔧 Technology Stack & Integrations</div>
+      <div class="g3" style="margin-top:10px;">
+        <div><div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:6px;text-transform:uppercase;">Deployment</div><div style="font-size:12px;color:var(--text2);line-height:1.8;">Web App (React)<br>iOS / Android App<br>WhatsApp Bot (WABA API)<br>REST API (OpenAPI 3.0)</div></div>
+        <div><div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:6px;text-transform:uppercase;">Integrations</div><div style="font-size:12px;color:var(--text2);line-height:1.8;">Biometric devices (ZKTeco, eSSL)<br>Tally / SAP (export/import)<br>VoIP — SIP/WebRTC<br>Email — SMTP / SendGrid</div></div>
+        <div><div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:6px;text-transform:uppercase;">Compliance & Security</div><div style="font-size:12px;color:var(--text2);line-height:1.8;">SOC 2-aligned<br>Role-based access control<br>Multi-tenant isolation<br>Full audit trail</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: EMPLOYEES ══ -->
+<div id="page-hr-employees" class="page">
+  <div class="topbar"><span class="topbar-title">👥 Employee Master</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Employee Master — All Divisions</div>
+    <div class="sec-sub">1,842 active employees · Single source of truth</div>
+
+    <div class="card">
+      <table class="tbl">
+        <tr><th>Emp ID</th><th>Name</th><th>Division</th><th>Site</th><th>Grade</th><th>Status</th><th>Last Payslip</th></tr>
+        <tr><td>EMP-0001</td><td><strong>Rajesh Kumar</strong></td><td><span class="chip chip-it">IT</span></td><td>Mumbai HQ</td><td>Senior Dev</td><td><span class="dot dot-green"></span> Active</td><td>Apr 2026</td></tr>
+        <tr><td>EMP-0421</td><td><strong>Suresh Yadav</strong></td><td><span class="chip chip-sec">Security</span></td><td>TCS Pune</td><td>Guard B</td><td><span class="dot dot-orange"></span> Flagged</td><td>Apr 2026 ⚠️</td></tr>
+        <tr><td>EMP-0617</td><td><strong>Meena Devi</strong></td><td><span class="chip chip-nonit">Facility</span></td><td>HDFC Nariman</td><td>HK Grade C</td><td><span class="dot dot-green"></span> Active</td><td>Apr 2026</td></tr>
+        <tr><td>EMP-0312</td><td><strong>Arjun Pillai</strong></td><td><span class="chip chip-warn">Transport</span></td><td>BKC Depot</td><td>Driver Sr.</td><td><span class="dot dot-red"></span> PAN Issue</td><td>Apr 2026 🚨</td></tr>
+        <tr><td>EMP-1201</td><td><strong>Priya Nair</strong></td><td><span class="chip chip-it">IT</span></td><td>Pune Tech Park</td><td>PM Lead</td><td><span class="dot dot-green"></span> Active</td><td>Apr 2026</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: CONTRACTS ══ -->
+<div id="page-crm-contracts" class="page">
+  <div class="topbar"><span class="topbar-title">📄 Contracts</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Contract Repository</div>
+    <div class="sec-sub">All active, expiring and draft contracts · Auto-renewal alerts</div>
+    <div class="card">
+      <table class="tbl">
+        <tr><th>Contract</th><th>Client</th><th>Type</th><th>Value/yr</th><th>Start</th><th>Expiry</th><th>Status</th></tr>
+        <tr><td><strong>SEC-2024-HDFC</strong></td><td>HDFC Bank</td><td><span class="chip chip-sec">Security</span></td><td>₹22L</td><td>Jun 2024</td><td><strong style="color:var(--danger-color);">Jun 15, 2026</strong></td><td><span class="chip chip-danger">Expiring 45d</span></td></tr>
+        <tr><td><strong>FAC-2024-WIPRO</strong></td><td>Wipro Office</td><td><span class="chip chip-nonit">Facility</span></td><td>₹18L</td><td>Jul 2024</td><td><strong style="color:var(--warn-color);">Jul 1, 2026</strong></td><td><span class="chip chip-warn">Expiring 60d</span></td></tr>
+        <tr><td><strong>IT-2025-INFY</strong></td><td>Infosys</td><td><span class="chip chip-it">IT Managed</span></td><td>₹45L</td><td>Jan 2025</td><td>Dec 31, 2026</td><td><span class="chip chip-success">Active</span></td></tr>
+        <tr><td><strong>SEC-2025-TCS</strong></td><td>TCS Campus</td><td><span class="chip chip-sec">Security</span></td><td>₹14L</td><td>Apr 2025</td><td>Mar 31, 2027</td><td><span class="chip chip-success">Active</span></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: ACCOUNTS ══ -->
+<div id="page-crm-accounts" class="page">
+  <div class="topbar"><span class="topbar-title">🏢 Accounts & Contacts</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Client Account Master</div>
+    <div class="sec-sub">360° view of every client — CRM, Operations, Finance, Compliance</div>
+    <div class="card">
+      <table class="tbl">
+        <tr><th>Account</th><th>Industry</th><th>Services</th><th>Revenue</th><th>Health</th><th>Outstanding</th></tr>
+        <tr><td><strong>HDFC Bank</strong></td><td>Banking</td><td><span class="chip chip-sec">Security</span><span class="chip chip-it">IT</span></td><td>₹44L/yr</td><td><span style="color:var(--success-color);">●●●●○ 80</span></td><td>₹12L</td></tr>
+        <tr><td><strong>TCS</strong></td><td>IT Services</td><td><span class="chip chip-sec">Security</span><span class="chip chip-nonit">Facility</span></td><td>₹26L/yr</td><td><span style="color:var(--warn-color);">●●●○○ 60</span></td><td>₹14L</td></tr>
+        <tr><td><strong>Wipro</strong></td><td>IT Services</td><td><span class="chip chip-nonit">Facility</span></td><td>₹18L/yr</td><td><span style="color:var(--success-color);">●●●●● 92</span></td><td>₹18L</td></tr>
+        <tr><td><strong>Reliance Infra</strong></td><td>Infrastructure</td><td><span class="chip chip-sec">Security</span></td><td>₹18L/yr</td><td><span style="color:var(--success-color);">●●●●○ 78</span></td><td>₹4L</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: SITES ══ -->
+<div id="page-ops-sites" class="page">
+  <div class="topbar"><span class="topbar-title">📍 Sites & Deployment</span></div>
+  <div style="padding:24px;">
+    <div class="sec-title">Site Master — All Locations</div>
+    <div class="sec-sub">48 active sites across IT + Non-IT divisions</div>
+    <div class="card">
+      <table class="tbl">
+        <tr><th>Site</th><th>Client</th><th>Division</th><th>Strength</th><th>Supervisor</th><th>SLA</th></tr>
+        <tr><td>Nariman Point, Mumbai</td><td>HDFC Bank</td><td><span class="chip chip-sec">Security</span></td><td>14 guards</td><td>Ramesh K.</td><td><span class="dot dot-orange"></span> 85%</td></tr>
+        <tr><td>BKC Office, Mumbai</td><td>Reliance HQ</td><td><span class="chip chip-sec">Security</span></td><td>22 guards</td><td>Sanjay P.</td><td><span class="dot dot-green"></span> 100%</td></tr>
+        <tr><td>Pune Campus</td><td>TCS</td><td><span class="chip chip-sec">Security</span></td><td>18 guards</td><td>Anil G.</td><td><span class="dot dot-red"></span> 78% ⚠️</td></tr>
+        <tr><td>Whitefield, Bangalore</td><td>Wipro</td><td><span class="chip chip-nonit">Facility</span></td><td>12 HK + 2 tech</td><td>Lakshmi R.</td><td><span class="dot dot-green"></span> 97%</td></tr>
+        <tr><td>Tech Park, Pune</td><td>Infosys</td><td><span class="chip chip-it">IT</span></td><td>8 resources</td><td>Remote PM</td><td><span class="dot dot-green"></span> 95%</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+function nav(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  // activate matching sidebar item
+  document.querySelectorAll('.sb-item').forEach(item => {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + id + "'")) {
+      item.classList.add('active');
+    }
+  });
+}
+
+// AI Chat
+const aiResponses = {
+  'run payroll for may — security division': `Processing May 2026 Payroll — Security Division<br><br>
+    <table><tr><th>Step</th><th>Status</th></tr>
+    <tr><td>1. Attendance Lock</td><td>✅ Done — 920 employees</td></tr>
+    <tr><td>2. Leave & OT Fetch</td><td>✅ 86 absent, 124 OT records</td></tr>
+    <tr><td>3. Salary Structure</td><td>✅ Grade A/B/C applied</td></tr>
+    <tr><td>4. AI Anomaly Check</td><td>⚠️ 3 flags — review needed</td></tr>
+    <tr><td>5. Statutory Calc</td><td>⏳ Pending review</td></tr></table><br>
+    ⚠️ 3 guards showing OT > 100 hrs. Confirm before proceeding?`,
+  'which it projects are at risk this month?': `IT Projects At Risk — May 2026<br><br>
+    <table><tr><th>Project</th><th>Client</th><th>Issue</th></tr>
+    <tr><td>Cybersecurity Audit</td><td>HDFC Bank</td><td>Delayed by 3 weeks — resource shortage</td></tr>
+    <tr><td>ERP Phase 2</td><td>Infosys</td><td>UAT sign-off pending — client side delay</td></tr>
+    <tr><td>Mobile App</td><td>Reliance</td><td>Sprint 4 behind — 2 critical bugs open</td></tr></table><br>
+    Recommend: escalate HDFC resource gap to CTO. Shall I create tasks?`,
+  'show me contracts expiring in 60 days': `Contracts Expiring Within 60 Days:<br><br>
+    <table><tr><th>Contract</th><th>Client</th><th>Value</th><th>Expiry</th></tr>
+    <tr><td>SEC-2024-HDFC</td><td>HDFC Bank</td><td>₹22L/yr</td><td>Jun 15, 2026</td></tr>
+    <tr><td>FAC-2024-WIPRO</td><td>Wipro Office</td><td>₹18L/yr</td><td>Jul 1, 2026</td></tr>
+    <tr><td>IT-2024-MSFT</td><td>Microsoft India</td><td>₹38L/yr</td><td>Jul 10, 2026</td></tr></table><br>
+    Combined renewal value: ₹78L/yr. Shall I create renewal tasks in CRM?`,
+  'generate the pf ecr filing summary for april': `PF ECR Summary — April 2026:<br><br>
+    Total employees: 1,842 | Total wages: ₹2.84 Cr<br>
+    Employee PF: ₹14.2L | Employer PF: ₹14.2L<br>
+    EDLI: ₹0.8L | Admin charges: ₹0.4L<br><br>
+    <strong>Total EPFO liability: ₹29.6L</strong><br><br>
+    ECR file is ready. Due: May 15, 2026. Shall I send to Finance Manager?`,
+  'give me today deployment status for all security sites': `Security Deployment — May 1, 2026:<br><br>
+    <table><tr><th>Site</th><th>Sanctioned</th><th>Deployed</th><th>Status</th></tr>
+    <tr><td>HDFC Nariman</td><td>14</td><td>12</td><td>⚠️ 2 absent</td></tr>
+    <tr><td>Reliance BKC</td><td>22</td><td>22</td><td>✅ Full</td></tr>
+    <tr><td>TCS Pune</td><td>18</td><td>16</td><td>🚨 SLA Risk</td></tr>
+    <tr><td>Wipro Whitefield</td><td>10</td><td>10</td><td>✅ Full</td></tr></table><br>
+    🚨 TCS Pune: 1 relief still unassigned. Notify Pune supervisor?`,
+  'which clients have invoices overdue beyond 45 days?': `Clients with invoices overdue 45+ days:<br><br>
+    <table><tr><th>Client</th><th>Amount</th><th>Days</th><th>Contact</th></tr>
+    <tr><td>TCS</td><td>₹8L</td><td>62 days</td><td>Accounts team</td></tr>
+    <tr><td>Others (2)</td><td>₹10L</td><td>48–55 days</td><td>Finance contacts</td></tr></table><br>
+    Recommended: WhatsApp reminder sent to TCS accounts. Escalate to senior AM for 60d+ accounts?`
+};
+
+function sendMsg() {
+  const input = document.getElementById('chatInput');
+  const body = document.getElementById('chatBody');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const userMsg = document.createElement('div');
+  userMsg.className = 'msg user';
+  userMsg.textContent = text;
+  body.appendChild(userMsg);
+
+  const key = text.toLowerCase();
+  const responseText = aiResponses[key] || `Understood. Pulling data from relevant modules for: "<em>${text}</em>"<br><br>Based on current platform data, I'll cross-reference HR, Operations, and CRM modules and surface the relevant information with compliance flags where applicable.`;
+
+  setTimeout(() => {
+    const aiMsg = document.createElement('div');
+    aiMsg.className = 'msg ai';
+    aiMsg.innerHTML = responseText;
+    body.appendChild(aiMsg);
+    body.scrollTop = body.scrollHeight;
+  }, 600);
+
+  input.value = '';
+  body.scrollTop = body.scrollHeight;
+}
+
+function quickAsk(text) {
+  document.getElementById('chatInput').value = text;
+  nav('ai');
+  setTimeout(sendMsg, 100);
+}
+
+document.getElementById('chatInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') sendMsg();
+});
+</script>
+</body>
+</html>

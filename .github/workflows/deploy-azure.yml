@@ -1,0 +1,123 @@
+name: Deploy to Azure
+
+# Triggered manually or on push to main after CI passes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Deploy target'
+        required: true
+        default: 'both'
+        type: choice
+        options: [both, backend, frontend]
+  # Uncomment to auto-deploy on push to main:
+  # push:
+  #   branches: [main]
+
+concurrency:
+  group: deploy-azure-production
+  cancel-in-progress: false
+
+env:
+  ACR_NAME: nkaizenacr
+  BACKEND_IMAGE: nkaizen-api
+  ACA_RESOURCE_GROUP: nkaizen-prod
+  ACA_APP_NAME: nkaizen-api
+  SWA_APP_LOCATION: main-project/frontend
+  SWA_OUTPUT_LOCATION: dist/nkaizen-frontend
+
+jobs:
+  # ── Backend — Docker image to ACR, deploy to Container Apps ──────────────
+  deploy-backend:
+    name: Backend → Azure Container Apps
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'push' ||
+      github.event.inputs.target == 'both' ||
+      github.event.inputs.target == 'backend'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Login to Azure Container Registry
+        run: |
+          az acr login --name "$ACR_NAME"
+
+      - name: Build and push Docker image
+        working-directory: main-project/backend
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          IMAGE_TAG="${ACR_NAME}.azurecr.io/${BACKEND_IMAGE}:${SHA}"
+          docker build -t "$IMAGE_TAG" -f Dockerfile .
+          docker push "$IMAGE_TAG"
+          echo "IMAGE_TAG=$IMAGE_TAG" >> "$GITHUB_ENV"
+
+      - name: Deploy to Azure Container Apps
+        env:
+          AZURE_KEY_VAULT_URI: ${{ vars.AZURE_KEY_VAULT_URI }}
+        run: |
+          az containerapp update \
+            --name "$ACA_APP_NAME" \
+            --resource-group "$ACA_RESOURCE_GROUP" \
+            --image "$IMAGE_TAG" \
+            --set-env-vars \
+              "NODE_ENV=production" \
+              "MONGO_URI=secretref:mongo-uri" \
+              "JWT_SECRET=secretref:jwt-secret" \
+              "JWT_REFRESH_SECRET=secretref:jwt-refresh-secret" \
+              "RAZORPAY_KEY_ID=secretref:razorpay-key-id" \
+              "RAZORPAY_KEY_SECRET=secretref:razorpay-key-secret" \
+              "RAZORPAY_WEBHOOK_SECRET=secretref:razorpay-webhook-secret" \
+              "OIDC_CLIENT_SECRET=secretref:oidc-client-secret" \
+              "SCIM_ENCRYPTION_KEY=secretref:scim-encryption-key" \
+              "REDIS_URL=secretref:redis-url" \
+              "SUPABASE_SERVICE_KEY=secretref:supabase-service-key" \
+              "AZURE_KEY_VAULT_URI=${AZURE_KEY_VAULT_URI}"
+
+      - name: Health check
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: |
+          sleep 30
+          curl -f "${API_BASE_URL}/health" || exit 1
+
+  # ── Frontend — Angular build, deploy to Azure Static Web Apps ─────────────
+  deploy-frontend:
+    name: Frontend → Azure Static Web Apps
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'push' ||
+      github.event.inputs.target == 'both' ||
+      github.event.inputs.target == 'frontend'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: main-project/frontend/package-lock.json
+
+      - name: Install and build Angular
+        working-directory: main-project/frontend
+        run: |
+          npm ci --prefer-offline
+          npx ng build --configuration production
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: ${{ env.SWA_APP_LOCATION }}
+          output_location: ${{ env.SWA_OUTPUT_LOCATION }}
+          skip_app_build: true

@@ -1,0 +1,99 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+bin/
+obj/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+tmp/
+temp/
+
+# Coverage
+coverage/
+.nyc_output/
+
+.octogent
+
+.claude-flow/
+.claude/
+playwright-report/
+test-results/
+.angular/
+
+# gstack security reports and analytics (local-only, never commit)
+.gstack/
+
+# MusterRoll test data (not for version control)
+main-project/backend/MusterRoll_Test.xlsx
+
+# Security scanner output (auto-generated, never commit)
+inventory.json
+
+# Runtime logs at workspace root
+logs/
+
+
+# CI artifact ghost — coverage/logs/node_modules only, no source code
+nkaizen-platform/
+
+
+# Agentic OS Template - Downstream Ignore Defaults
+
+# Runtime State (work logs are session-local; private is never committed)
+.agentcortex/context/work/*.md
+.agentcortex/context/work/*.lock.json
+!.agentcortex/context/work/.gitkeep.md
+.agentcortex/context/.guard_receipt.json
+.agentcortex/context/.guard_locks/
+.agentcortex/context/private/
+.agent/private/
+
+# Deploy Artifacts
+.agentcortex-src/
+*.acx-incoming
+
+# Third-party AI Tool Local State
+.openrouter/
+.claude-chat/
+.cursor/
+.antigravity/scratch/
+
+# End Agentic OS Template - Downstream Ignore Defaults
+
+
+# Python virtual environment
+.venv/
+
+# Cloned external tool (microsoft/markitdown)
+markitdown/

@@ -1,0 +1,46 @@
+# Local development stack — mirrors Azure production topology.
+# MongoDB Atlas is used for the primary DB; this stack provides Redis only.
+# Usage: docker compose up -d
+# Then: cd backend && npm run dev
+
+version: '3.9'
+
+services:
+
+  # Redis — session cache, Socket.IO adapter, queue
+  redis:
+    image: redis:7-alpine
+    container_name: nkaizen-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend API (optional — use 'npm run dev' in the backend dir for hot-reload)
+  # Uncomment to run the full stack without local Node.js
+  # api:
+  #   build:
+  #     context: ./backend
+  #     dockerfile: Dockerfile
+  #   container_name: nkaizen-api
+  #   env_file: ./backend/.env
+  #   environment:
+  #     NODE_ENV: development
+  #     MOCK_DATA: "true"
+  #     REDIS_URL: redis://redis:6379
+  #   ports:
+  #     - "3000:8080"
+  #   depends_on:
+  #     redis:
+  #       condition: service_healthy
+  #   restart: unless-stopped
+
+volumes:
+  redis_data:

@@ -1,0 +1,62 @@
+title = "NKAIZEN Gitleaks Configuration"
+
+[allowlist]
+  description = "Allowlisted files that may contain example/placeholder secrets"
+  paths = [
+    '''.env\.example''',
+    '''.env\.sample''',
+    '''.env\.template''',
+    '''generate_report\.py''',
+    '''README\.md''',
+    '''CLAUDE\.md''',
+    '''docs/fly-deploy-runbook\.md''',
+    '''docs/DEPLOY\.md''',
+    '''NKAIZEN_HIERCHY/''',
+  ]
+  regexes = [
+    # Placeholder values — not real secrets
+    '''your_super_secret''',
+    '''your_refresh_secret''',
+    '''your_.*_key''',
+    '''your_.*_token''',
+    '''changeme''',
+    '''PASS@host''',
+    '''USER:PASS''',
+  ]
+
+[[rules]]
+  id = "mongodb-uri-with-credentials"
+  description = "MongoDB URI with embedded credentials"
+  regex = '''mongodb\+srv://[^:]+:[^@]+@[a-zA-Z0-9.-]+'''
+  severity = "CRITICAL"
+  tags = ["database", "credentials"]
+
+[[rules]]
+  id = "supabase-service-key"
+  description = "Supabase service role key"
+  regex = '''sb_secret_[A-Za-z0-9_-]{20,}'''
+  severity = "CRITICAL"
+  tags = ["supabase", "credentials"]
+
+[[rules]]
+  id = "redis-url-with-password"
+  description = "Redis URL with embedded password"
+  regex = '''redis://[^:]+:[^@]{8,}@[a-zA-Z0-9.-]+'''
+  severity = "CRITICAL"
+  tags = ["redis", "credentials"]
+
+[[rules]]
+  id = "jwt-secret-assignment"
+  description = "JWT secret assigned a literal value (not env var or placeholder)"
+  # Go regexp does not support lookaheads; placeholder filtering is handled by
+  # the top-level [allowlist] regexes (your_super_secret, your_refresh_secret, etc.)
+  regex = '''JWT_(?:SECRET|REFRESH_SECRET)\s*=\s*[A-Za-z0-9_\-\.]{32,}'''
+  severity = "HIGH"
+  tags = ["jwt", "credentials"]
+
+[[rules]]
+  id = "anthropic-api-key"
+  description = "Anthropic API key"
+  regex = '''sk-ant-[A-Za-z0-9_-]{95,}'''
+  severity = "CRITICAL"
+  tags = ["anthropic", "api-key"]

@@ -1,0 +1,16 @@
+node_modules
+coverage
+.env
+.env.*
+!.env.example
+test
+*.test.js
+*.spec.js
+*.log
+.git
+.gitignore
+README.md
+docs
+fly.toml
+Dockerfile
+.dockerignore

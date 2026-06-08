@@ -1,0 +1,207 @@
+/* Global Enterprise Styles for NKAIZEN Platform */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+  /* Brand Palette */
+  --brand-primary: var(--nk-primary, #2D2580);
+  --brand-mid: var(--nk-mid, #534AB7);
+  --brand-accent: var(--nk-accent, #0F6E56);
+  --brand-gradient: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-mid) 55%, var(--brand-accent) 100%);
+  
+  /* Semantic Colors */
+  --it-color: #1E5FA8;
+  --it-bg: #E6F1FB;
+  --it-border: #85B7EB;
+  --nonit-color: #085041;
+  --nonit-bg: #E1F5EE;
+  --nonit-border: #5DCAA5;
+  --warn-color: #7A4500;
+  --warn-bg: #FFF4E0;
+  --warn-border: #F5A623;
+  --danger-color: #8B1A1A;
+  --danger-bg: #FFF0F0;
+  --danger-border: #E05252;
+  --success-color: #1A5C35;
+  --success-bg: #F0FBF5;
+  --success-border: #4CAF50;
+
+  /* Neutrals */
+  --bg: #F7F8FC;
+  --surface: #FFFFFF;
+  --surface2: #F0F2F8;
+  --border: #E2E6F0;
+  --border2: #C8CEDF;
+  --text: #1A1D2E;
+  --text2: #4A4F6A;
+  --text3: #8A90A8;
+
+  /* Spacing & Radius */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --shadow: 0 2px 12px rgba(45,37,128,0.08);
+  --shadow-lg: 0 8px 32px rgba(45,37,128,0.14);
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', -apple-system, system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* Grid helpers */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 900px) {
+  .g4, .g3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .g4, .g3, .g2 { grid-template-columns: 1fr; }
+}
+
+/* UNIVERSAL ICON-TEXT ALIGNMENT FIX */
+.flex-align { display: flex; align-items: center; gap: 10px; }
+
+.material-icons-outlined {
+  vertical-align: middle;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* GLOBAL ANIMATIONS */
+.animate-fade-in { animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.animate-slide-up { animation: slideUp 0.5s ease-out; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* BUTTONS */
+.btn-enterprise {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  border: none;
+  background: var(--brand-gradient);
+  color: #fff;
+  &:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  &:active { transform: translateY(0); }
+}
+
+/* CATEGORY HELPERS */
+.sec-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.sec-sub { font-size: 13px; color: var(--text2); margin-bottom: 20px; }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SHARED COMPONENT PRIMITIVES
+   Many feature screens reference these classes but never defined them, so their
+   tables rendered as raw text. Defined globally (styles.scss is NOT view-
+   encapsulated) so every module gets a clean, framed, presentable look at once.
+   Visual style matches the shared nk-data-table component.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Page chrome */
+.page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.page-title { font-size: 24px; font-weight: 800; color: #0f172a; margin: 0; }
+.page-subtitle { font-size: 13px; color: #64748b; margin: 4px 0 0; }
+
+/* Card container + table wrapper */
+.card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); padding: 0; overflow: hidden; }
+.card.pad { padding: 20px; }
+.table-responsive { width: 100%; overflow-x: auto; }
+
+/* Tables — covers named table classes AND raw <table>s inside cards/wrappers */
+.data-table,
+.tbl,
+.premium-table,
+.survey-table,
+.roster-table,
+.table-responsive > table,
+.card > table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table thead th,
+.tbl thead th,
+.premium-table thead th,
+.survey-table thead th,
+.roster-table thead th,
+.table-responsive > table thead th,
+.card > table thead th {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  text-align: left;
+  padding: 12px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+.data-table tbody td,
+.tbl tbody td,
+.premium-table tbody td,
+.survey-table tbody td,
+.roster-table tbody td,
+.table-responsive > table tbody td,
+.card > table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+}
+.data-table tbody tr:last-child td,
+.tbl tbody tr:last-child td,
+.premium-table tbody tr:last-child td,
+.survey-table tbody tr:last-child td,
+.roster-table tbody tr:last-child td,
+.table-responsive > table tbody tr:last-child td,
+.card > table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover,
+.tbl tbody tr:hover,
+.premium-table tbody tr:hover,
+.survey-table tbody tr:hover,
+.roster-table tbody tr:hover,
+.table-responsive > table tbody tr:hover,
+.card > table tbody tr:hover { background: #f8fafc; }
+
+/* Status pills */
+.status-pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: capitalize; background: #e2e8f0; color: #475569; }
+.status-pill.active, .status-pill.resolved, .status-pill.closed, .status-pill.paid, .status-pill.approved { background: #dcfce7; color: #16a34a; }
+.status-pill.on_hold, .status-pill.investigating, .status-pill.pending, .status-pill.processing { background: #fef3c7; color: #d97706; }
+.status-pill.completed, .status-pill.reported, .status-pill.draft { background: #dbeafe; color: #2563eb; }
+.status-pill.cancelled, .status-pill.open, .status-pill.rejected, .status-pill.failed { background: #fee2e2; color: #dc2626; }
+
+/* Empty state — presentable "no data" look everywhere */
+.empty-cell, .empty { text-align: center; color: #64748b; padding: 40px 16px; font-size: 13px; }
+.empty-cell.error-cell { color: #dc2626; }
+
+/* Buttons (complements existing .btn-enterprise) */
+.btn-primary { display: inline-flex; align-items: center; gap: 6px; background: #1e5fa8; color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.15s; }
+.btn-primary:hover { background: #184e8c; }
+.btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; padding: 9px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.15s; }
+.btn-secondary:hover { background: #e2e8f0; }
+.btn-ghost { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #64748b; border: 1px solid #d1d5db; padding: 9px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.15s; }
+.btn-ghost:hover { background: #f8fafc; }
+.btn-primary .material-icons-outlined, .btn-secondary .material-icons-outlined, .btn-ghost .material-icons-outlined { font-size: 18px; }
+
+/* Modal + form helpers */
+.modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-box { background: #fff; width: 600px; max-width: 94vw; border-radius: 14px; padding: 24px; box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25); }
+.modal-title { font-size: 18px; font-weight: 800; color: #1e5fa8; margin: 0 0 18px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid label.full { grid-column: 1 / -1; }

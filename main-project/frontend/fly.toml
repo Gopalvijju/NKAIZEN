@@ -1,0 +1,37 @@
+# Fly.io configuration — NKAIZEN Frontend (Angular + nginx)
+# ──────────────────────────────────────────────────────────────────────────────
+# First-time deploy:
+#   fly launch --copy-config --no-deploy
+#   fly secrets set ANGULAR_API_URL="https://nkaizen-api.fly.dev"
+#   fly deploy
+# ──────────────────────────────────────────────────────────────────────────────
+app = "nkaizen-web"
+primary_region = "bom"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port       = 8080
+  force_https         = true
+  auto_stop_machines  = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type       = "requests"
+    hard_limit = 1000
+    soft_limit = 800
+
+  [[http_service.checks]]
+    interval     = "30s"
+    timeout      = "5s"
+    grace_period = "10s"
+    method       = "GET"
+    path         = "/"
+    protocol     = "http"
+
+[[vm]]
+  cpu_kind  = "shared"
+  cpus      = 1
+  memory_mb = 256

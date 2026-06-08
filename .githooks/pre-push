@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#
+# pre-push guard — runs the CI matrix locally so a push that would go red on
+# GitHub fails here first. Enable once per clone with:
+#
+#   git config core.hooksPath .githooks
+#
+# Bypass for a single push (e.g. WIP branch) with:  git push --no-verify
+#
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+if [ "${SKIP_CI_GUARD:-0}" = "1" ]; then
+  echo "[pre-push] SKIP_CI_GUARD=1 set — skipping local CI gates."
+  exit 0
+fi
+
+echo "[pre-push] Running local CI gates before push (bypass: git push --no-verify)…"
+bash "$REPO_ROOT/scripts/ci-local.sh"

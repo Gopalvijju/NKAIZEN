@@ -1,0 +1,77 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Which app to deploy'
+        required: true
+        default: 'both'
+        type: choice
+        options: [both, backend, frontend]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  # Gate the deploy jobs on the presence of the Fly.io token. Without this,
+  # every push to main fails noisily ("no access token available"). When the
+  # FLY_API_TOKEN secret is absent the deploy jobs are skipped (run stays green);
+  # add the secret in Settings → Secrets and variables → Actions to enable deploys.
+  preflight:
+    name: Check deploy credentials
+    runs-on: ubuntu-latest
+    outputs:
+      can_deploy: ${{ steps.check.outputs.can_deploy }}
+    steps:
+      - id: check
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          if [ -n "$FLY_API_TOKEN" ]; then
+            echo "can_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Deploy skipped::FLY_API_TOKEN secret is not set — skipping Fly.io deploy. Add it under Settings → Secrets and variables → Actions to enable deploys."
+            echo "can_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-backend:
+    name: Deploy backend to Fly.io
+    needs: preflight
+    runs-on: ubuntu-latest
+    if: |
+      needs.preflight.outputs.can_deploy == 'true' &&
+      (github.event_name == 'push' ||
+       github.event.inputs.target == 'both' ||
+       github.event.inputs.target == 'backend')
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy backend
+        working-directory: main-project/backend
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: flyctl deploy --remote-only --app nkaizen-api
+
+  deploy-frontend:
+    name: Deploy frontend to Fly.io
+    needs: preflight
+    runs-on: ubuntu-latest
+    if: |
+      needs.preflight.outputs.can_deploy == 'true' &&
+      (github.event_name == 'push' ||
+       github.event.inputs.target == 'both' ||
+       github.event.inputs.target == 'frontend')
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy frontend
+        working-directory: main-project/frontend
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: flyctl deploy --remote-only --app nkaizen-web

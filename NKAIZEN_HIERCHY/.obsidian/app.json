@@ -1,0 +1,12 @@
+{
+  "useMarkdownLinks": false,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "_raw",
+  "attachmentFolderPath": "_assets",
+  "spellcheck": false,
+  "showLineNumber": true,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "defaultViewMode": "preview",
+  "promptDelete": true
+}

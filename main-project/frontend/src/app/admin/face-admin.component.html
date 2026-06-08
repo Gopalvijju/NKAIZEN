@@ -1,0 +1,9 @@
+<div class="admin-face">
+  <h3>Face Signature Admin</h3>
+  <video #video autoplay muted playsinline width="320" height="240"></video>
+  <div>
+    <input placeholder="Employee ObjectId" #empId />
+    <button (click)="captureAndSave(empId.value)">Capture & Save</button>
+  </div>
+  <div>{{status}}</div>
+</div>
